@@ -28,7 +28,7 @@ The data was provided by the capstone programme as part of a Bayesian-optimisati
 
 ![Initial data for the 2D functions](images/initial_data_2d.png)
 
-_Data for Functions 1 and 2 after Week 7. Colour shows the output: log10|y| for F1, y for F2. The orange circle marks the best point._
+_Data for Functions 1 and 2 after Week 8. Colour shows the output: log10|y| for F1, y for F2. The orange circle marks the best point._
 
 ## MODEL
 
@@ -66,7 +66,7 @@ When the methods agree, I exploit confidently. When they disagree, I stay closer
 
 ![Proposals by method](images/method_comparison.png)
 
-_Where each of the five methods proposes to query in Week 8. Overlapping lines mean the methods agree._
+_Where each of the five methods proposes to query in Week 9. Overlapping lines mean the methods agree._
 
 ## HYPERPARAMETER OPTIMISATION
 
@@ -76,22 +76,22 @@ The project involves two layers of hyperparameters.
 
 ![Learned length-scales](images/lengthscales.png)
 
-_Learned ARD length-scales after Week 7 (log scale). A shorter bar means a more important input. For Function 2 the model treats x2 as irrelevant, and for Function 3 it treats x1 and x2 as irrelevant._
+_Learned ARD length-scales after Week 8 (log scale). A shorter bar means a more important input. For Function 2 the model treats x2 as irrelevant, and for Function 3 it treats x1 and x2 as irrelevant._
 
 **2. Optimisation-strategy hyperparameters, set per function and reviewed weekly.** These control the balance between exploration and exploitation. They are set by reasoning from each function's brief and data, not by automated tuning, because every evaluation costs a week.
 
-| Setting | Role | Week 1 | Week 2 | Week 3 | Week 4 | Week 5 | Week 6 | Week 7 | Week 8 |
-|---|---|---|---|---|---|---|---| --- | --- |
-| Kernel | Smoothness assumption | Matern 5/2 | Matern 5/2 | Per function | Per function | Per function | Per function | Per function | Per function |
-| Noise floor | Minimum noise level | 1e-6 | 1e-6 | 1e-6 | 0.03 | 0.03 (F4: 0.001) | 0.03 (F4: 0.001) | 0.03 (F4: 0.001) | 0.03 (F2, F3, F6); 1e-4 (F5, F7, F8); 1e-6 (F4) |
-| Incumbent | What counts as "best" | Highest reading | Highest reading | Highest reading | Highest reading | Highest model estimate | Highest model estimate | Model estimate (TR centre); best reading (EI bar) | Model estimate; best reading for F4 |
-| κ (UCB) | Exploration strength | 2 | 1–1.5 | 1–2 | 0.5–1 | 3 for F2, 1.5 for F8, 1 for F7 | 1 for F7 and F8 | – (all EI) | – (all EI) |
-| ξ (EI) | Exploration strength | 0.01 | 0.005 for F4, F6 | 0.001 for F4 | 0.001–0.005 | 0.05 for F4, 0.01 otherwise | 0.005 for F6, 0.01 otherwise | 0 everywhere, vs best reading | 0 everywhere, vs best reading |
-| Trust region | Limits the search to ±`tr` around the best point | F5 only | F3, F4, F7 | All except F1, F2 | ±0.05–0.2 | ±0.1–0.25; none for F2 | ±0.05 (F4) to ±0.25 (F5) | ±0.05 (F2) to ±0.25 (F5); F4 re-measures | ±0.02 (F4) to ±0.25 (F5); ±0.15 for F6 |
-| Output transform | Makes wide-ranging outputs easier to model | log(y) for F5 | + log10\|y\| for F1 | Same | F1: sign-aware log | Same | Same | Same | Same |
-| Exploration mode | Maximin space-filling | F1 | Off | F1 (whole space) | F1 (upper right) | F1 (around its best reading) | F1 (around its best reading) | Off; F1 log-quadratic fit | Off; F1 log-quadratic fit |
-| Repeats | Re-measuring a known point | – | – | – | Deliberate re-tests (F2, F3) | Overridden by hand | Blocked by the no-repeat rule | Allowed (scored on best reading) | Allowed; EI avoids them for noise-free functions |
-| Held inputs | Inputs fixed at well-evidenced values | – | – | – | – | – | – | F2: x2; F3: x1, x2 | F2: x2; F3: x1, x2 |
+| Setting | Role | Week 1 | Week 2 | Week 3 | Week 4 | Week 5 | Week 6 | Week 7 | Week 8 | Week 9 |
+|---|---|---|---|---|---|---|---| --- | --- | --- |
+| Kernel | Smoothness assumption | Matern 5/2 | Matern 5/2 | Per function | Per function | Per function | Per function | Per function | Per function | Per function |
+| Noise floor | Minimum noise level | 1e-6 | 1e-6 | 1e-6 | 0.03 | 0.03 (F4: 0.001) | 0.03 (F4: 0.001) | 0.03 (F4: 0.001) | 0.03 (F2, F3, F6); 1e-4 (F5, F7, F8); 1e-6 (F4) | Same |
+| Incumbent | What counts as "best" | Highest reading | Highest reading | Highest reading | Highest reading | Highest model estimate | Highest model estimate | Model estimate (TR centre); best reading (EI bar) | Model estimate; best reading for F4 | Same |
+| κ (UCB) | Exploration strength | 2 | 1–1.5 | 1–2 | 0.5–1 | 3 for F2, 1.5 for F8, 1 for F7 | 1 for F7 and F8 | – (all EI) | – (all EI) | – (all EI) |
+| ξ (EI) | Exploration strength | 0.01 | 0.005 for F4, F6 | 0.001 for F4 | 0.001–0.005 | 0.05 for F4, 0.01 otherwise | 0.005 for F6, 0.01 otherwise | 0 everywhere, vs best reading | 0 everywhere, vs best reading | 0 everywhere, vs best reading |
+| Trust region | Limits the search to ±`tr` around the best point | F5 only | F3, F4, F7 | All except F1, F2 | ±0.05–0.2 | ±0.1–0.25; none for F2 | ±0.05 (F4) to ±0.25 (F5) | ±0.05 (F2) to ±0.25 (F5); F4 re-measures | ±0.02 (F4) to ±0.25 (F5); ±0.15 for F6 | ±0.015 (F4) to ±0.25 (F5); ±0.15 for F6, F8 |
+| Output transform | Makes wide-ranging outputs easier to model | log(y) for F5 | + log10\|y\| for F1 | Same | F1: sign-aware log | Same | Same | Same | Same | Same |
+| Exploration mode | Maximin space-filling | F1 | Off | F1 (whole space) | F1 (upper right) | F1 (around its best reading) | F1 (around its best reading) | Off; F1 log-quadratic fit | Off; F1 log-quadratic fit | Off; F1 log-quadratic fit |
+| Repeats | Re-measuring a known point | – | – | – | Deliberate re-tests (F2, F3) | Overridden by hand | Blocked by the no-repeat rule | Allowed (scored on best reading) | Allowed; EI avoids them for noise-free functions | Same |
+| Held inputs | Inputs fixed at well-evidenced values | – | – | – | – | – | – | F2: x2; F3: x1, x2 | F2: x2; F3: x1, x2 | F2: x2; F3: x1, x2 |
 
 **Weekly adjustment rule:**
 
@@ -107,22 +107,22 @@ Functions 7 and 8 are themselves ML hyperparameter-tuning problems, so this proj
 
 ## RESULTS
 
-_Status: Week 7 results received, Week 8 queries chosen (three weeks remain). This section is updated each week._
+_Status: Week 8 results received, Week 9 queries chosen (two weeks remain). This section is updated each week._
 
 ### Best value per function so far
 
-| Function | Start | W1 | W2 | W3 | W4 | W5 | W6 | W7 | Model's estimate | Change so far |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 7.7e-16 | 7.7e-16 | 1.2e-13 | 1.2e-13 | 1.2e-13 | 1.2e-13 | 1.2e-13 | **6.6e-12** | – | 8,500 times the start (still tiny in absolute terms) |
-| 2 | 0.611 | 0.611 | 0.611 | 0.611 | 0.611 | 0.611 | **0.641** | 0.641 | 0.602 | +5% (re-measure gave 0.602) |
-| 3 | -0.035 | -0.035 | -0.035 | -0.021 | -0.021 | -0.021 | -0.021 | -0.021 | -0.034 | Within noise of the start |
-| 4 | -4.03 | -0.379 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | From -4.03 to 0.712 (reproduced exactly) |
-| 5 | 1089 | 1639 | 2605 | 4269 | 4585 | 5074 | **6947** | **8662** | 8518 | 8.0 times the start |
-| 6 | -0.714 | -0.462 | -0.462 | -0.462 | -0.462 | -0.462 | -0.462 | **-0.257** | -0.433 | 64% closer to zero |
-| 7 | 1.365 | 1.365 | 1.462 | 1.687 | 1.687 | 1.687 | **1.734** | 1.734 | 1.731 | +27% |
-| 8 | 9.60 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | 9.887 | +3% |
+| Function | Start | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | Model's estimate | Change so far |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 7.7e-16 | 7.7e-16 | 1.2e-13 | 1.2e-13 | 1.2e-13 | 1.2e-13 | 1.2e-13 | 6.6e-12 | **1.4e-11** | – | 17,700 times the start (still tiny in absolute terms) |
+| 2 | 0.611 | 0.611 | 0.611 | 0.611 | 0.611 | 0.611 | **0.641** | 0.641 | 0.641 | 0.574 | +5% (a lucky draw: three repeats gave 0.641, 0.602, 0.4725) |
+| 3 | -0.035 | -0.035 | -0.035 | -0.021 | -0.021 | -0.021 | -0.021 | -0.021 | -0.021 | -0.032 | Within noise of the start |
+| 4 | -4.03 | -0.379 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 | 0.712 (measured twice) | From -4.03 to 0.712 |
+| 5 | 1089 | 1639 | 2605 | 4269 | 4585 | 5074 | **6947** | **8662** | 8662 | 8508 | 8.0 times the start |
+| 6 | -0.714 | -0.462 | -0.462 | -0.462 | -0.462 | -0.462 | -0.462 | **-0.257** | -0.257 | -0.318 | 64% closer to zero |
+| 7 | 1.365 | 1.365 | 1.462 | 1.687 | 1.687 | 1.687 | **1.734** | 1.734 | **1.839** | 1.838 | +35% |
+| 8 | 9.60 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | 9.891 | **9.931** | 9.934 | +3.5% |
 
-The **model's estimate** averages nearby readings, so it is a fairer measure of where each function really stands than the single best reading. For Functions 4, 5, 7 and 8, which are noise-free, it is within 2% of the best reading, so those readings are real. The gap is 6% for Function 2, 41% for Function 6 and 63% for Function 3, whose noise makes their best readings partly luck.
+The **model's estimate** averages nearby readings, so it is a fairer measure of where each function really stands than the single best reading. For the noise-free Functions 5, 7 and 8 it is within 2% of the best reading, so those readings are real. Function 4's reading was reproduced exactly, so I treat 0.712 as the truth; the GP's lower estimate (0.42) is it smoothing a sharp peak. The gap is 12% for Function 2, 24% for Function 6 and 53% for Function 3, whose noise makes their best readings partly luck.
 
 ![Best value so far](images/progress.png)
 
@@ -143,26 +143,27 @@ Weeks 1–3:
 | 7 | 1.219 | -0.4 | **1.462** | +1.5 | **1.687** | **+4.1** |
 | 8 | **9.891** | -1.3 | 9.859 | -1.0 | 9.849 | -1.2 |
 
-Weeks 4–7 (after the noise floor):
+Weeks 4–8 (after the noise floor):
 
-| Function | W4 | z | W5 | z | W6 | z | W7 | z |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 4.9e-144 | – | 3.6e-23 | – | 3.3e-23 | – | **6.6e-12** | – |
-| 2 | 0.506 | -1.9 | 0.021 | -1.1 | **0.641** | +1.5 | 0.602 | -0.1 |
-| 3 | -0.035 | -0.1 | -0.026 | +0.6 | -0.057 | -1.5 | -0.033 | +0.1 |
-| 4 | 0.588 | +0.6 | 0.211 | -0.5 | 0.106 | -0.9 | 0.712 | +1.2 |
-| 5 | **4585** | +0.3 | **5074** | +0.3 | **6947** | +0.6 | **8662** | +0.6 |
-| 6 | -0.613 | -1.7 | -0.607 | -0.9 | -0.610 | -0.5 | **-0.257** | +2.1 |
-| 7 | 1.540 | -0.3 | 1.619 | +0.5 | **1.734** | +1.6 | 1.680 | +0.6 |
-| 8 | 9.826 | -0.5 | 9.734 | -0.5 | 9.856 | -0.2 | 9.865 | -0.1 |
+| Function | W4 | z | W5 | z | W6 | z | W7 | z | W8 | z |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4.9e-144 | – | 3.6e-23 | – | 3.3e-23 | – | **6.6e-12** | – | **1.4e-11** | – |
+| 2 | 0.506 | -1.9 | 0.021 | -1.1 | **0.641** | +1.5 | 0.602 | -0.1 | 0.4725 | -2.6 |
+| 3 | -0.035 | -0.1 | -0.026 | +0.6 | -0.057 | -1.5 | -0.033 | +0.1 | -0.021 | +0.9 |
+| 4 | 0.588 | +0.6 | 0.211 | -0.5 | 0.106 | -0.9 | 0.712 | +1.2 | 0.469 | -2.2 |
+| 5 | **4585** | +0.3 | **5074** | +0.3 | **6947** | +0.6 | **8662** | +0.6 | 5652 | -0.1 |
+| 6 | -0.613 | -1.7 | -0.607 | -0.9 | -0.610 | -0.5 | **-0.257** | +2.1 | -0.297 | +0.6 |
+| 7 | 1.540 | -0.3 | 1.619 | +0.5 | **1.734** | +1.6 | 1.680 | +0.6 | **1.839** | +1.2 |
+| 8 | 9.826 | -0.5 | 9.734 | -0.5 | 9.856 | -0.2 | 9.865 | -0.1 | **9.931** | -1.2 |
 
-The z-score is (result − prediction) ÷ predicted standard deviation, in the model's own scale. Bold marks a new best reading. **19 of 56 queries improved the best: 4, 4, 3, 1, 1, 3 and 3 per week.** Before the Week 4 noise floor, three results missed by 4–5 standard deviations. Since then, none has missed by more than 2.1 (Function 1 aside), with a typical miss of 0.7–1.1. The largest Week 7 miss was Function 6 at +2.1: the cake recipe responded more than the model expected.
+The z-score is (result − prediction) ÷ predicted standard deviation, in the model's own scale. Bold marks a new best reading. **22 of 64 queries improved the best: 4, 4, 3, 1, 1, 3, 3 and 3 per week.** Before the Week 4 noise floor, three results missed by 4–5 standard deviations. Since then, none has missed by more than 2.6 (Function 1 aside), with a typical miss of 0.7–1.3. The largest Week 8 misses were Function 2 (-2.6, its noise is larger than I thought) and Function 4 (-2.2, its peak is sharper than the model believes).
 
 ### What I have learned
 
-- **Exploiting a clear trend with a reliable model works.** Function 5 has improved in four of the last five weeks and is now 8.0 times its starting value. Function 6 jumped from -0.462 to -0.257 once its trust region followed the slope.
-- **Noise sets the limit of local refinement.** Week 4 re-tests showed repeat readings at almost the same point differ by about ±0.05 (Function 2) and ±0.007 (Function 3). Several "best so far" values were lucky draws, so from Week 5 the search is anchored on the model's estimate instead.
+- **Exploiting a clear trend with a reliable model works.** Function 5 has improved in four of the last five weeks and is now 8.0 times its starting value. Functions 6, 7 and 8 all reached new bests by following the model with a widened or steady box.
+- **Noise sets the limit of local refinement.** Repeat readings differ by about ±0.08 for Function 2 (three readings at one point: 0.641, 0.602, 0.4725) and ±0.007 for Function 3. Both "best so far" values were lucky draws, so the true levels are about 0.57 and -0.028.
 - **"Irrelevant" means "unmeasured", not "harmless".** The GP treated Function 3's x2 as irrelevant. When the optimiser set it to 1, the result was the worst in the region. From Week 7, such inputs can be held at well-evidenced values.
+- **Widen the box after a win, shrink it after a loss.** Functions 6 and 8 won with steps that hit the edge of their trust region, and widening it from 0.1 to 0.15 kept them climbing. Function 4 lost 0.24 on a step of 0.025, so its box shrank to 0.015.
 - **A repeat can be the most informative query.** Re-measuring Function 4 returned 0.7121459305130498 again, which showed it is noise-free. A likelihood test then showed the same for Functions 5, 7 and 8, and only 2, 3 and 6 are noisy. My shared noise floor, added in Week 4 as a guard, had been making the model treat repeats as useful draws.
 - **A different kind of model for a different kind of signal pays off.** Six weeks of gap-filling on Function 1 found nothing. A quadratic fitted to log10(y) located the peak, and the reading rose 55 times.
 - **Know how you are scored before the endgame.** Being scored on the best observed reading changes the right acquisition: EI against the best reading, with noise left in, and repeats welcome.
@@ -196,27 +197,29 @@ The z-score is (result − prediction) ÷ predicted standard deviation, in the m
 | Week 7 | Raw best reading as incumbent for noise-free F4 | Its best reading is the truth |
 | Week 7 | Function 6's trust region widened to ±0.15 | The winning step hit the box edge in two inputs |
 | Week 7 | `est_best` reports the model's estimate again | It had been showing the raw best since the scoring change |
+| Week 8 | Function 8's trust region widened to ±0.15; Function 4's narrowed to ±0.015 | Win hit the box edge (F8); a step of 0.025 lost 0.24 (F4) |
+| Week 8 | Clipping F4's extreme readings tried and dropped | Error on its top readings grew 11–40 times |
 
 ### Queries submitted
 
-| Function | Week 6 (method) | Week 7 (method) | Week 8 (method) |
+| Function | Week 7 (method) | Week 8 (method) | Week 9 (method) |
 |---|---|---|---|
-| 1 | `0.649659-0.450142` (maximin) | `0.532834-0.543764` (log-quadratic fit) | `0.534377-0.544533` (log-quadratic fit) |
-| 2 | `0.702594-0.938508` (RF, no-repeat rule) | `0.702637-0.938508` (consensus: re-measures the best) | `0.702637-0.938508` (consensus: near-repeat) |
-| 3 | `0.492581-0.999999-0.515252` (GP, no-repeat rule) | `0.492581-0.611593-0.365526` (consensus, x1 and x2 held) | `0.492581-0.611593-0.365126` (consensus, x1 and x2 held) |
-| 4 | `0.388025-0.431898-0.330759-0.431114` (GP) | `0.407459-0.418058-0.364200-0.420348` (re-measure the 0.712 point) | `0.395562-0.423106-0.369205-0.400348` (GP, noise-free) |
-| 5 | `0.889972-0.999999-0.999999-0.999999` (GP) | `0.999999-0.999999-0.999999-0.999999` (GP) | `0.999999-0.999999-0.749999-0.999999` (GP, x3 pulled back) |
-| 6 | `0.472525-0.205141-0.478220-0.903175-0.000000` (GP) | `0.485014-0.271200-0.577562-0.803175-0.000000` (GP) | `0.459157-0.356197-0.727562-0.666729-0.000000` (GP, box ±0.15) |
-| 7 | `0.032160-0.489422-0.231112-0.280094-0.335196-0.656873` (RF, no-repeat rule) | `0.003010-0.491672-0.247422-0.291440-0.319507-0.698452` (consensus) | `0.072677-0.489422-0.231112-0.280094-0.307501-0.656873` (consensus) |
-| 8 | `0.100000-0.000000-0.232180-0.000000-0.999999-0.574929-0.058486-0.462463` (GP) | `0.129745-0.000000-0.205227-0.000000-0.999999-0.674929-0.099687-0.562463` (GP) | `0.123693-0.241964-0.160894-0.000000-0.999999-0.474929-0.139243-0.362463` (GP) |
+| 1 | `0.532834-0.543764` (log-quadratic fit) | `0.534377-0.544533` (log-quadratic fit) | `0.535412-0.545027` (log-quadratic fit) |
+| 2 | `0.702637-0.938508` (consensus: re-measures the best) | `0.702637-0.938508` (consensus: near-repeat) | `0.690829-0.938508` (consensus) |
+| 3 | `0.492581-0.611593-0.365526` (consensus, x1 and x2 held) | `0.492581-0.611593-0.365126` (consensus, x1 and x2 held) | `0.492581-0.611593-0.365667` (consensus, x1 and x2 held) |
+| 4 | `0.407459-0.418058-0.364200-0.420348` (re-measure the 0.712 point) | `0.395562-0.423106-0.369205-0.400348` (GP, noise-free) | `0.392459-0.418058-0.379200-0.424492` (GP, box ±0.015) |
+| 5 | `0.999999-0.999999-0.999999-0.999999` (GP) | `0.999999-0.999999-0.749999-0.999999` (GP, x3 pulled back) | `0.999999-0.847344-0.999999-0.999999` (GP, x2 pulled back) |
+| 6 | `0.485014-0.271200-0.577562-0.803175-0.000000` (GP) | `0.459157-0.356197-0.727562-0.666729-0.000000` (GP, box ±0.15) | `0.459157-0.356198-0.877562-0.666731-0.000000` (GP) |
+| 7 | `0.003010-0.491672-0.247422-0.291440-0.319507-0.698452` (consensus) | `0.072677-0.489422-0.231112-0.280094-0.307501-0.656873` (consensus) | `0.133452-0.489422-0.231112-0.280094-0.300564-0.656873` (consensus) |
+| 8 | `0.129745-0.000000-0.205227-0.000000-0.999999-0.674929-0.099687-0.562463` (GP) | `0.123693-0.241964-0.160894-0.000000-0.999999-0.474929-0.139243-0.362463` (GP) | `0.092393-0.185869-0.138393-0.150000-0.999999-0.505423-0.218901-0.362463` (GP, box ±0.15) |
 
-Week 1–5 queries are in the notebook history.
+Week 1–6 queries are in the notebook history.
 
-**Plan for the last three weeks.** I am scored on my best observed reading, so every function uses EI with ξ = 0 against its best reading. For the noise-free functions (4, 5, 7, 8) I follow the model, since a repeat can only return the same number. For the noisy ones (2, 3, 6), near-repeats are the right lottery tickets, because only a lucky draw can beat the best. Weeks 9 and 10 keep the same acquisition.
+**Plan for the last two weeks.** I am scored on my best observed reading, so every function uses EI with ξ = 0 against its best reading. For the noise-free functions (4, 5, 7, 8) I follow the model, since a repeat can only return the same number. For the noisy ones (2, 3, 6), near-repeats are lottery tickets, because only a lucky draw can beat the best. Week 10 keeps the same acquisition.
 
 ![Method proposals on 2D surfaces](images/method_comparison_2d.png)
 
-_Week 8 proposals from all five methods on the 2D functions._
+_Week 9 proposals from all five methods on the 2D functions._
 
 ### Repository contents
 
